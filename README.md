@@ -1,4 +1,18 @@
-# 🛡️ MacProxyMenuBar
+<p align="center">
+  <img src="screenshots/banner.png" alt="MacProxyMenuBar: Your current proxy IP address, at a glance." width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/baldwinsung/proxy-menubar/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/baldwinsung/proxy-menubar?color=2ea043"></a>
+  <a href="https://github.com/baldwinsung/proxy-menubar/actions/workflows/build.yml"><img alt="CI" src="https://github.com/baldwinsung/proxy-menubar/actions/workflows/build.yml/badge.svg"></a>
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-000000?logo=apple">
+  <img alt="Swift" src="https://img.shields.io/badge/Swift-native-F05138?logo=swift&logoColor=white">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-8957e5"></a>
+</p>
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/baldwinsung/proxy-menubar/main/install.sh | bash
+```
 
 Installs as `/Applications/MacProxyMenuBar.app` (called SimpleProxyMenuBar
 before 2026-11-18; `build.sh` removes the old copy, settings carry over). The
