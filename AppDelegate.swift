@@ -31,6 +31,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     lazy var diagnosticsResultItem   = NSMenuItem(title: "Diagnostics: not run yet", action: nil, keyEquivalent: "")
     lazy var testURLsMenuItem        = NSMenuItem(title: "Set Diagnostic Test URLs…", action: #selector(setTestURLs), keyEquivalent: "")
     var diagnosticsWindow: DiagnosticsWindowController?
+    var lastReport: DiagnosticsReport?
 
     // UserDefaults keys
     let kPACURL = "pac_url"
@@ -166,6 +167,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         helpMenu.addItem(aboutItem)
         updateMenuItem.target = self
         helpMenu.addItem(updateMenuItem)
+        helpMenu.addItem(NSMenuItem.separator())
+
+        let copyItem = NSMenuItem(title: "Copy Summary", action: #selector(copySummary), keyEquivalent: "c")
+        copyItem.target = self
+        copyItem.toolTip = "Copies the status above as text, with the last diagnostics report if you ran one."
+        helpMenu.addItem(copyItem)
         helpMenu.addItem(NSMenuItem.separator())
 
         let githubItem = NSMenuItem(title: "GitHub: baldwinsung", action: #selector(openGitHub), keyEquivalent: "")
@@ -545,6 +552,34 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    // MARK: - Copy Summary
+
+    @objc func copySummary() {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(summary(), forType: .string)
+    }
+
+    /// Plain text to paste into a chat or a bug report: what the menu shows,
+    /// then the last diagnostics report. No computer or user name.
+    func summary() -> String {
+        let os = ProcessInfo.processInfo.operatingSystemVersion
+        var lines = ["ProxyMenuBar \(Updater.currentDisplayVersion) · macOS \(os.majorVersion).\(os.minorVersion).\(os.patchVersion)"]
+        lines.append(ipMenuItem.title + " (via \(ProxyChecker.ipServiceHost))")
+        lines.append(proxyStatusMenuItem.title)
+        if !proxyDetailMenuItem.isHidden, !proxyDetailMenuItem.title.isEmpty { lines.append("  " + proxyDetailMenuItem.title) }
+        lines.append("Proxy servers:")
+        lines += (proxyServersMenuItem.submenu?.items ?? []).filter { !$0.isSeparatorItem }
+            .map { "  " + ($0.attributedTitle?.string ?? $0.title) }
+        lines.append("Auto proxy: " + (isPACEnabled() ? "on" : "off"))
+        lines += [pacCurrentURLMenuItem, pacSourceMenuItem, pacSystemMenuItem]
+            .filter { !$0.isHidden }.map { $0.attributedTitle?.string ?? $0.title }
+            .filter { !$0.isEmpty }.map { "  " + $0 }
+        lines.append("Open at Login: " + (isLaunchAtLoginEnabled() ? "on" : "off") + ", " + autoRefreshMenuItem.title)
+        lines.append(lastUpdatedMenuItem.title)
+        if let r = lastReport { lines += ["", r.text] } else { lines.append(diagnosticsResultItem.title) }
+        return lines.joined(separator: "\n")
+    }
+
     // MARK: - Diagnostics
 
     @objc func runDiagnostics() {
@@ -554,6 +589,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 let icon = r.failures > 0 ? "❌" : (r.warnings > 0 ? "⚠️" : "✅")
                 let f = DateFormatter()
                 f.timeStyle = .short
+                self?.lastReport = r
                 self?.diagnosticsResultItem.title = "\(icon) \(r.summary) (\(f.string(from: r.started)))"
             }
             diagnosticsWindow = w

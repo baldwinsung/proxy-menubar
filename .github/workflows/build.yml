@@ -53,6 +53,8 @@ jobs:
           test ! -e /Applications/MacProxyMenuBar.app
           sleep 3
           pgrep -x ProxyMenuBar   # launched and still running
+          /Applications/ProxyMenuBar.app/Contents/MacOS/ProxyMenuBar --summary | tee summary.txt
+          grep -q '^ProxyMenuBar [0-9].* · macOS ' summary.txt
           /Applications/ProxyMenuBar.app/Contents/MacOS/ProxyMenuBar --login-item status | tee login.txt
           grep -q 'Login: on' login.txt
           bash uninstall.sh --dry-run --purge

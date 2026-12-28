@@ -84,6 +84,9 @@ earlier names). Your settings are kept. Add options after `bash -s --`:
 - Auto-refreshes every 30 seconds (toggle on/off)
 - Manual refresh with ⌘R
 - Reverse DNS hostname lookup
+- **Help → Copy Summary** (⌘C) — copies the status in the menu as text, plus the last
+  diagnostics report if you ran one, for a chat or a bug report. It includes your
+  public IP and proxy addresses, so look it over before posting it in public.
 - **🩺 Run Diagnostics… (⌘D)** — does the proxy setup actually work? Runs
   automatically after **Save & Enable** of a PAC URL:
   1. **PAC fetch** — HTTP status, size, time; flags a failed download or a file
