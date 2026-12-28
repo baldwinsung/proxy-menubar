@@ -1,4 +1,4 @@
-// MacProxyMenuBar
+// ProxyMenuBar
 // Created with assistance from Claude (https://claude.ai) by Anthropic.
 // MIT License — see LICENSE file for details.
 
@@ -161,7 +161,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         // Help submenu
         let helpMenu = NSMenu()
-        let aboutItem = NSMenuItem(title: "About MacProxyMenuBar", action: #selector(showAbout), keyEquivalent: "")
+        let aboutItem = NSMenuItem(title: "About ProxyMenuBar", action: #selector(showAbout), keyEquivalent: "")
         aboutItem.target = self
         helpMenu.addItem(aboutItem)
         updateMenuItem.target = self
@@ -597,7 +597,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             return SMAppService.mainApp.status == .enabled
         } else {
             let result = shell("osascript -e 'tell application \"System Events\" to get the name of every login item' 2>/dev/null")
-            return result.contains("MacProxyMenuBar")
+            return result.contains("ProxyMenuBar")
         }
     }
 
@@ -617,7 +617,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         } else {
             let appPath = Bundle.main.bundlePath
             let action  = enable ? "make login item at end with properties {path:\"\(appPath)\", hidden:false}"
-                                 : "delete (every login item whose name is \"MacProxyMenuBar\")"
+                                 : "delete (every login item whose name is \"ProxyMenuBar\")"
             shell("osascript -e 'tell application \"System Events\" to \(action)' 2>/dev/null")
             launchAtLoginMenuItem.state = enable ? .on : .off
         }
@@ -695,7 +695,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                     if !quiet { self.offerUpdate(rel) }
                 case .success:
                     self.updateMenuItem.title = "Check for Updates…"
-                    if !quiet { self.showAlert("You're up to date", message: "MacProxyMenuBar \(Updater.currentDisplayVersion) is the latest version.") }
+                    if !quiet { self.showAlert("You're up to date", message: "ProxyMenuBar \(Updater.currentDisplayVersion) is the latest version.") }
                 case .failure(let err):
                     self.updateMenuItem.title = "Check for Updates…"
                     if !quiet { self.showAlert("Update check failed", message: err.localizedDescription) }
@@ -707,8 +707,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     func offerUpdate(_ rel: Updater.Release) {
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        alert.messageText = "MacProxyMenuBar \(rel.displayVersion) is available"
-        alert.informativeText = "You have \(Updater.currentDisplayVersion).\n\n\(rel.notes)\n\nInstalling quits the app, replaces it in /Applications (removing any older copy, including SimpleProxyMenuBar) and reopens it. macOS may ask for your password and to allow Local Network access again."
+        alert.messageText = "ProxyMenuBar \(rel.displayVersion) is available"
+        alert.informativeText = "You have \(Updater.currentDisplayVersion).\n\n\(rel.notes)\n\nInstalling quits the app, replaces it in /Applications (removing any older copy, including MacProxyMenuBar) and reopens it. macOS may ask for your password and to allow Local Network access again."
         alert.addButton(withTitle: "Install & Relaunch")
         alert.addButton(withTitle: "Release Notes")
         alert.addButton(withTitle: "Later")
@@ -819,7 +819,7 @@ enum Updater {
     static func latest(completion: @escaping (Result<Release, Error>) -> Void) {
         var req = URLRequest(url: URL(string: "https://api.github.com/repos/\(repo)/releases/latest")!, timeoutInterval: 10)
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        req.setValue("MacProxyMenuBar/\(currentBuild)", forHTTPHeaderField: "User-Agent")
+        req.setValue("ProxyMenuBar/\(currentBuild)", forHTTPHeaderField: "User-Agent")
         URLSession.shared.dataTask(with: req) { data, resp, err in
             if let err = err { return completion(.failure(err)) }
             guard (resp as? HTTPURLResponse)?.statusCode == 200, let data = data,
@@ -842,15 +842,15 @@ enum Updater {
     /// (which follows the system proxy/PAC; a background curl wouldn't),
     /// then runs install.sh on the local zip. install.sh verifies the
     /// checksum, quits this app, swaps the bundle and relaunches it. If
-    /// /Applications/MacProxyMenuBar.app isn't writable by this user (e.g.
+    /// /Applications/ProxyMenuBar.app isn't writable by this user (e.g.
     /// build.sh installed it with sudo), it runs through osascript's admin
     /// prompt; install.sh then hands ownership back so later updates don't ask.
     static func install(_ rel: Release, completion: @escaping (Error?) -> Void) {
-        let dir = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("MacProxyMenuBar-update-\(rel.build)")
+        let dir = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("ProxyMenuBar-update-\(rel.build)")
         try? FileManager.default.removeItem(at: dir)
         do { try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true) } catch { return completion(error) }
         let base = "https://github.com/\(repo)/releases/download/\(rel.tag)/"
-        let files = ["install.sh", "MacProxyMenuBar.zip", "MacProxyMenuBar.zip.sha256"]
+        let files = ["install.sh", "ProxyMenuBar.zip", "ProxyMenuBar.zip.sha256"]
         func fetch(_ i: Int) {
             guard i < files.count else { return run() }
             URLSession.shared.downloadTask(with: URL(string: base + files[i])!) { tmp, resp, err in
@@ -863,13 +863,13 @@ enum Updater {
             }.resume()
         }
         func run() {
-            let app = "/Applications/MacProxyMenuBar.app"
+            let app = "/Applications/ProxyMenuBar.app"
             let fm = FileManager.default
             let writable = fm.isWritableFile(atPath: "/Applications") &&
                 (!fm.fileExists(atPath: app) || fm.isWritableFile(atPath: app + "/Contents"))
             let q = { (s: String) in "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'" }
             let d = dir.path
-            let cmd = "OPEN_AS_UID=\(getuid()) /bin/bash \(q(d + "/install.sh")) --zip \(q(d + "/MacProxyMenuBar.zip")) --sha256 \(q(d + "/MacProxyMenuBar.zip.sha256")) >\(q(d + "/install.log")) 2>&1"
+            let cmd = "OPEN_AS_UID=\(getuid()) /bin/bash \(q(d + "/install.sh")) --zip \(q(d + "/ProxyMenuBar.zip")) --sha256 \(q(d + "/ProxyMenuBar.zip.sha256")) >\(q(d + "/install.log")) 2>&1"
             let p = Process()
             if writable {
                 p.executableURL = URL(fileURLWithPath: "/bin/bash")

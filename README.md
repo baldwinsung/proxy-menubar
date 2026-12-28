@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="screenshots/banner.png" alt="MacProxyMenuBar: Your current proxy IP address, at a glance." width="100%">
+  <img src="screenshots/banner.png" alt="ProxyMenuBar: Your current proxy IP address, at a glance." width="100%">
 </p>
 
 <p align="center">
@@ -14,9 +14,9 @@
 curl -fsSL https://raw.githubusercontent.com/baldwinsung/proxy-menubar/main/install.sh | bash
 ```
 
-Installs as `/Applications/MacProxyMenuBar.app` (called SimpleProxyMenuBar
-before 2026-11-18; `build.sh` removes the old copy, settings carry over). The
-Xcode project and target keep the old `SimpleProxyMenuBar` name.
+Installs as `/Applications/ProxyMenuBar.app` (called MacProxyMenuBar before
+2026-12-28, and SimpleProxyMenuBar before that; the installer removes old
+copies, settings carry over).
 
 A lightweight native macOS menu bar app that shows your **current proxy IP address** at a glance.
 
@@ -34,7 +34,7 @@ curl -fsSL https://raw.githubusercontent.com/baldwinsung/proxy-menubar/main/inst
 
 Downloads the latest [release](https://github.com/baldwinsung/proxy-menubar/releases),
 checks its SHA-256, quits the running app, removes every previous copy
-(including the old `SimpleProxyMenuBar.app`), installs to `/Applications` and
+(including `MacProxyMenuBar.app` and `SimpleProxyMenuBar.app`), installs to `/Applications` and
 relaunches. It asks for your password only if the old copy is root-owned.
 Behind a proxy, `export https_proxy=…` first (curl doesn't read PAC files).
 
@@ -47,10 +47,32 @@ macOS may ask again for Local Network access.
 **Versions:** `1.1 (58)` = `MARKETING_VERSION` (build number = git commit
 count). Every push to `main` that builds publishes release `v1.1.58`.
 
-**Bundle ID** is `com.baldwinsung.MacProxyMenuBar` since 1.1 (was Xcode's
-placeholder `com.user.SimpleProxyMenuBar`). The first launch copies the PAC
-URL and diagnostic test URLs from the old ID; turn **Preferences → Open at
-Login** on again once.
+**Bundle ID** is still `com.baldwinsung.MacProxyMenuBar`, from the app's
+earlier name, so settings carry over.
+
+### Options
+
+The installer adds the app to **Open at Login**; turn it off any time in the
+app's menu. Updates from the app's menu keep your choice. To install without
+changing Open at Login:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/baldwinsung/proxy-menubar/main/install.sh | bash -s -- --no-login
+```
+
+## Uninstall
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/baldwinsung/proxy-menubar/main/uninstall.sh | bash
+```
+
+Quits ProxyMenuBar, takes it out of Open at Login and removes it (also copies under
+earlier names). Your settings are kept. Add options after `bash -s --`:
+
+| Option | What it does |
+|---|---|
+| `--purge` | also removes its settings, caches and permissions. Your macOS proxy settings are not touched |
+| `--dry-run` | shows what would be removed, changes nothing |
 
 ## Features
 
@@ -92,7 +114,7 @@ Login** on again once.
   changes outside the app, the system wins, so Enable Auto Proxy never
   re-applies a stale URL.
 - **Preferences** → Open at Login toggle
-- **Help** → **About MacProxyMenuBar** (version, where the public IP comes from, what else the app contacts, privacy, source link) and a link to GitHub
+- **Help** → **About ProxyMenuBar** (version, where the public IP comes from, what else the app contacts, privacy, source link) and a link to GitHub
 - **Public IP source** — fetched from `https://myip.baldwinsung.com` through your current proxy settings, so it shows the address the internet sees; the menu shows "via myip.baldwinsung.com" under the IP
 - Hides from Dock (`LSUIElement`) — lives only in the menu bar
 
@@ -106,10 +128,10 @@ Login** on again once.
 ```bash
 git clone https://github.com/baldwinsung/proxy-menubar.git
 cd proxy-menubar
-open SimpleProxyMenuBar.xcodeproj
+open ProxyMenuBar.xcodeproj
 ```
 
-1. In Xcode, go to the **SimpleProxyMenuBar** target → **Signing & Capabilities**
+1. In Xcode, go to the **ProxyMenuBar** target → **Signing & Capabilities**
 2. Set your **Team**
 3. Press **⌘R** to build and run
 
@@ -120,23 +142,24 @@ open SimpleProxyMenuBar.xcodeproj
 ```
 
 Builds a Release binary with `xcodebuild` (build number = git commit count)
-and installs it to `/Applications` using `ditto`, owned by you so the in-app
-updater can replace it without a password.
+and installs it with `install.sh`.
 
 ## Project Structure
 
 ```
-SimpleProxyMenuBar/
-├── SimpleProxyMenuBar.xcodeproj/
+ProxyMenuBar/
+├── ProxyMenuBar.xcodeproj/
 │   ├── project.pbxproj
 │   └── xcshareddata/xcschemes/
-│       └── SimpleProxyMenuBar.xcscheme
+│       └── ProxyMenuBar.xcscheme
 ├── AppDelegate.swift       # Menu bar UI, preferences, help
 ├── ProxyChecker.swift      # Proxy detection + IP fetching
 ├── Diagnostics.swift       # Run Diagnostics checks + report window
 ├── main.swift              # Entry point
 ├── Assets.xcassets/        # App icon and accent color
 ├── build.sh                # Build and install to /Applications
+├── install.sh              # Install or upgrade from a release
+├── uninstall.sh            # Remove the app
 ├── LICENSE
 └── README.md
 ```

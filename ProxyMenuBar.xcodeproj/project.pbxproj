@@ -20,7 +20,7 @@
 		AA100003 /* ProxyChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProxyChecker.swift; sourceTree = "<group>"; };
 		AA100005 /* Diagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diagnostics.swift; sourceTree = "<group>"; };
 		AA100004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		AA200001 /* SimpleProxyMenuBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SimpleProxyMenuBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA200001 /* ProxyMenuBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProxyMenuBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,7 +56,7 @@
 		AA400003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				AA200001 /* SimpleProxyMenuBar.app */,
+				AA200001 /* ProxyMenuBar.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -64,9 +64,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		AA500001 /* SimpleProxyMenuBar */ = {
+		AA500001 /* ProxyMenuBar */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AA700001 /* Build configuration list for PBXNativeTarget "SimpleProxyMenuBar" */;
+			buildConfigurationList = AA700001 /* Build configuration list for PBXNativeTarget "ProxyMenuBar" */;
 			buildPhases = (
 				AA600001 /* Sources */,
 				AA300001 /* Frameworks */,
@@ -76,11 +76,11 @@
 			);
 			dependencies = (
 			);
-			name = SimpleProxyMenuBar;
+			name = ProxyMenuBar;
 			packageProductDependencies = (
 			);
-			productName = SimpleProxyMenuBar;
-			productReference = AA200001 /* SimpleProxyMenuBar.app */;
+			productName = ProxyMenuBar;
+			productReference = AA200001 /* ProxyMenuBar.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -98,7 +98,7 @@
 					};
 				};
 			};
-			buildConfigurationList = AA700002 /* Build configuration list for PBXProject "SimpleProxyMenuBar" */;
+			buildConfigurationList = AA700002 /* Build configuration list for PBXProject "ProxyMenuBar" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -111,7 +111,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				AA500001 /* SimpleProxyMenuBar */,
+				AA500001 /* ProxyMenuBar */,
 			);
 		};
 /* End PBXProject section */
@@ -252,11 +252,11 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 94J95BG4HS;
-				EXECUTABLE_NAME = SimpleProxyMenuBar;
+				EXECUTABLE_NAME = ProxyMenuBar;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = MacProxyMenuBar;
+				INFOPLIST_KEY_CFBundleDisplayName = ProxyMenuBar;
 				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "MacProxyMenuBar connects to proxy servers and PAC hosts on your local network to check that they work.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "ProxyMenuBar connects to proxy servers and PAC hosts on your local network to check that they work.";
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2025–2026 Baldwin Sung. MIT License.";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -264,9 +264,9 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.baldwinsung.MacProxyMenuBar;
-				PRODUCT_NAME = MacProxyMenuBar;
+				PRODUCT_NAME = ProxyMenuBar;
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_VERSION = 5.0;
@@ -284,11 +284,11 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = "";
-				EXECUTABLE_NAME = SimpleProxyMenuBar;
+				EXECUTABLE_NAME = ProxyMenuBar;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = MacProxyMenuBar;
+				INFOPLIST_KEY_CFBundleDisplayName = ProxyMenuBar;
 				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "MacProxyMenuBar connects to proxy servers and PAC hosts on your local network to check that they work.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "ProxyMenuBar connects to proxy servers and PAC hosts on your local network to check that they work.";
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2025–2026 Baldwin Sung. MIT License.";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -296,9 +296,9 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.baldwinsung.MacProxyMenuBar;
-				PRODUCT_NAME = MacProxyMenuBar;
+				PRODUCT_NAME = ProxyMenuBar;
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_VERSION = 5.0;
@@ -308,7 +308,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		AA700001 /* Build configuration list for PBXNativeTarget "SimpleProxyMenuBar" */ = {
+		AA700001 /* Build configuration list for PBXNativeTarget "ProxyMenuBar" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AA900003 /* Debug */,
@@ -317,7 +317,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AA700002 /* Build configuration list for PBXProject "SimpleProxyMenuBar" */ = {
+		AA700002 /* Build configuration list for PBXProject "ProxyMenuBar" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AA900001 /* Debug */,

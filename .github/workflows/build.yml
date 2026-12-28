@@ -19,17 +19,17 @@ jobs:
         id: v
         run: |
           build=$(git rev-list --count HEAD)
-          marketing=$(sed -n 's/.*MARKETING_VERSION = \([^;]*\);.*/\1/p' SimpleProxyMenuBar.xcodeproj/project.pbxproj | head -1)
+          marketing=$(sed -n 's/.*MARKETING_VERSION = \([^;]*\);.*/\1/p' ProxyMenuBar.xcodeproj/project.pbxproj | head -1)
           echo "build=$build" >> "$GITHUB_OUTPUT"
           echo "marketing=$marketing" >> "$GITHUB_OUTPUT"
           echo "tag=v$marketing.$build" >> "$GITHUB_OUTPUT"
 
       - name: xcodebuild (Release, ad-hoc signed)
         run: |
-          xcodebuild -project SimpleProxyMenuBar.xcodeproj -scheme SimpleProxyMenuBar \
+          xcodebuild -project ProxyMenuBar.xcodeproj -scheme ProxyMenuBar \
             -configuration Release -derivedDataPath build \
             CURRENT_PROJECT_VERSION=${{ steps.v.outputs.build }} build
-          app=build/Build/Products/Release/MacProxyMenuBar.app
+          app=build/Build/Products/Release/ProxyMenuBar.app
           codesign --verify --deep --strict "$app"
           codesign -dv "$app" 2>&1 | grep -E 'Identifier|Signature'
           exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
@@ -38,15 +38,30 @@ jobs:
 
       - name: Package
         run: |
-          ditto -c -k --keepParent build/Build/Products/Release/MacProxyMenuBar.app MacProxyMenuBar.zip
-          shasum -a 256 MacProxyMenuBar.zip > MacProxyMenuBar.zip.sha256
-          cat MacProxyMenuBar.zip.sha256
+          ditto -c -k --keepParent build/Build/Products/Release/ProxyMenuBar.app ProxyMenuBar.zip
+          shasum -a 256 ProxyMenuBar.zip > ProxyMenuBar.zip.sha256
+          cat ProxyMenuBar.zip.sha256
+          # MacProxyMenuBar's updater asks for these names; same file, so it can update itself.
+          cp ProxyMenuBar.zip MacProxyMenuBar.zip
+          cp ProxyMenuBar.zip.sha256 MacProxyMenuBar.zip.sha256
 
-      - name: Install test (install.sh on the built zip)
+      - name: Install and uninstall test
         run: |
-          OPEN_AS_UID=$(id -u) bash install.sh --zip MacProxyMenuBar.zip --sha256 MacProxyMenuBar.zip.sha256 || true
-          test -d /Applications/MacProxyMenuBar.app
-          pkill -x MacProxyMenuBar || true
+          mkdir -p /Applications/MacProxyMenuBar.app/Contents   # a copy under the old name
+          bash install.sh --zip ProxyMenuBar.zip --sha256 ProxyMenuBar.zip.sha256
+          test -d /Applications/ProxyMenuBar.app
+          test ! -e /Applications/MacProxyMenuBar.app
+          sleep 3
+          pgrep -x ProxyMenuBar   # launched and still running
+          /Applications/ProxyMenuBar.app/Contents/MacOS/ProxyMenuBar --login-item status | tee login.txt
+          grep -q 'Login: on' login.txt
+          bash uninstall.sh --dry-run --purge
+          test -d /Applications/ProxyMenuBar.app
+          cp -R /Applications/ProxyMenuBar.app "$RUNNER_TEMP/"
+          bash uninstall.sh --purge
+          test ! -e /Applications/ProxyMenuBar.app
+          if pgrep -x ProxyMenuBar; then exit 1; fi
+          "$RUNNER_TEMP/ProxyMenuBar.app/Contents/MacOS/ProxyMenuBar" --login-item status
 
       - name: Release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -54,6 +69,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git log -1 --format='%s%n%n%b' | grep -v '^Co-Authored-By' > notes.txt
-          gh release create "${{ steps.v.outputs.tag }}" MacProxyMenuBar.zip MacProxyMenuBar.zip.sha256 install.sh \
-            --target "$GITHUB_SHA" --title "MacProxyMenuBar ${{ steps.v.outputs.marketing }} (${{ steps.v.outputs.build }})" \
+          gh release create "${{ steps.v.outputs.tag }}" ProxyMenuBar.zip ProxyMenuBar.zip.sha256 install.sh uninstall.sh \
+            MacProxyMenuBar.zip MacProxyMenuBar.zip.sha256 \
+            --target "$GITHUB_SHA" --title "ProxyMenuBar ${{ steps.v.outputs.marketing }} (${{ steps.v.outputs.build }})" \
             --notes-file notes.txt

@@ -1,4 +1,4 @@
-// MacProxyMenuBar — proxy diagnostics.
+// ProxyMenuBar — proxy diagnostics.
 // Created with assistance from Claude (https://claude.ai) by Anthropic.
 // MIT License — see LICENSE file for details.
 //
@@ -60,7 +60,7 @@ final class DiagnosticsReport {
         let f = DateFormatter()
         f.dateStyle = .medium
         f.timeStyle = .medium
-        let head = "MacProxyMenuBar diagnostics — \(f.string(from: started))\nResult: \(summary)\n"
+        let head = "ProxyMenuBar diagnostics — \(f.string(from: started))\nResult: \(summary)\n"
         return head + "\n" + lines.joined(separator: "\n") + "\n"
     }
 }
@@ -136,7 +136,7 @@ final class ProxyDiagnostics {
             case .denied:
                 lanDenied = true
                 r.add(.fail, "Denied: macOS blocks this app from the local network, so LAN proxies look unreachable (macOS reports it as \"Network is down\")")
-                r.detail("Fix: Privacy & Security → Local Network → turn on MacProxyMenuBar (button below), then quit and reopen the app")
+                r.detail("Fix: Privacy & Security → Local Network → turn on ProxyMenuBar (button below), then quit and reopen the app")
             case .unknown(let why):
                 r.add(.warn, "Couldn't tell (\(why)) — if an Allow prompt is showing, click Allow and run again")
             }
