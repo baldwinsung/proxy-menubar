@@ -127,14 +127,13 @@ login_item() {
     fi
     wait "$pid"
 }
-# After a rename, register again so Login Items shows the new name.
-if [ "$RENAMED" = 1 ] && [ "$LOGIN" != never ]; then
-    LOGIN=on
-    login_item off || true
-fi
+if [ "$RENAMED" = 1 ] && [ "$LOGIN" != never ]; then LOGIN=on; fi
 LOGIN_NOTE=""
 if [ "$LOGIN" = on ]; then
     echo "🔑 Adding to Open at Login…"
+    # Take it off first: an entry left by an old name or a removed copy
+    # still counts as on, and would keep its old name.
+    login_item off || true
     if login_item on; then LOGIN_NOTE="   Opens at login (change it in the app's menu)."
     else LOGIN_NOTE="   ⚠️ Could not turn on Open at Login: use the app's menu, or System Settings → General → Login Items."; fi
 fi
